@@ -77,6 +77,7 @@ module TestReplayGolden = structure {
       block: {
         push r12;
         push r13;
+        push rbx;                                // third push: rsp % 16 == 0 at calls
 
         xor r13, r13;                            // empty-stream hash: the zero chain state
 
@@ -256,72 +257,84 @@ module TestReplayGolden = structure {
 
         // All subtests passed.
         xor rax, rax;                            // 0 = all pass
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_1:
         mov rax, 1;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_2:
         mov rax, 2;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_3:
         mov rax, 3;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_4:
         mov rax, 4;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_5:
         mov rax, 5;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_6:
         mov rax, 6;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_7:
         mov rax, 7;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_8:
         mov rax, 8;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_9:
         mov rax, 9;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_10:
         mov rax, 10;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
 
       trg_fail_11:
         mov rax, 11;
+        pop rbx;
         pop r13;
         pop r12;
         ret;
