@@ -364,7 +364,7 @@ module AuditBroker = structure {
         lea r11, [rip + audit_broker_failed];
         mov [r11], rcx;
         mov rcx, 4;                              // AUDIT_ERR_SEND_FAILED
-        lea r11, [rip + audit_broker_failure_cause];
+        lea r11, [rip + _audit_broker_failure_cause];
         mov [r11], rcx;
         mov rax, 4;                              // AUDIT_ERR_SEND_FAILED
         pop r13;
@@ -382,7 +382,7 @@ module AuditBroker = structure {
         lea r11, [rip + audit_broker_failed];
         mov [r11], rcx;
         mov rcx, 3;                              // AUDIT_ERR_BROKER_UNAVAILABLE
-        lea r11, [rip + audit_broker_failure_cause];
+        lea r11, [rip + _audit_broker_failure_cause];
         mov [r11], rcx;
         mov rax, 3;                              // AUDIT_ERR_BROKER_UNAVAILABLE (re-assert)
         pop r13;

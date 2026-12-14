@@ -183,7 +183,7 @@ module AuditClient = structure {
         // Send succeeded — ENH-006: record AUDIT_OK as the last-error
         // cause before returning the allocated audit_id.
         xor rcx, rcx;                             // AUDIT_OK
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rcx;
 
         lea r11, [rip + record_audit_id];
@@ -196,7 +196,7 @@ module AuditClient = structure {
         // still in rax) into audit_last_error before zeroing rax for
         // the caller-facing 0 sentinel.
         mov rcx, rax;
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rcx;
 
         // Broker/send failure — treat as fatal for the caller. Return 0
@@ -209,7 +209,7 @@ module AuditClient = structure {
       audit_begin_bad_state:
         // ENH-006: record AUDIT_ERR_STATE as the disambiguation cause.
         mov rcx, 1;                               // AUDIT_ERR_STATE
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rcx;
 
         xor rax, rax;                            // 0 = AUDIT_ERR_STATE for begin
@@ -472,7 +472,7 @@ module AuditClient = structure {
       effects: {mem}, capabilities: {},
       justification: "libpdx-audit.ENH-006: audit_last_error accessor. One .bss load of AuditRecord::audit_last_error via `lea r11,[rip+audit_last_error]; mov rax,[r11]`; return verbatim. audit_begin (src/audit_client.pdx) is the sole writer: AUDIT_ERR_STATE (1) on the IDLE-gate-failure path, the verbatim audit_send_record failure code (3 or 4) on the send-failure path, AUDIT_OK (0) on success, and reset() (src/audit_record.pdx) zeroes it at process start. Pure leaf — no callee-save touched, no push/pop, no branch. Register plan: rax = load/return, r11 = LEA scratch. Effects `!{mem} @{}` — only a .bss read, no syscall, no cap consumption.",
       block: {
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov rax, [r11];
         ret;
       }
@@ -512,7 +512,7 @@ module AuditClient = structure {
       effects: {mem}, capabilities: {},
       justification: "libpdx-audit.ENH-008: audit_broker_failure_cause accessor. One .bss load of AuditRecord::audit_broker_failure_cause via `lea r11,[rip+audit_broker_failure_cause]; mov rax,[r11]`; return verbatim. AuditBroker::audit_send_record (src/audit_broker.pdx) is the sole writer: AUDIT_ERR_BROKER_UNAVAILABLE (3) from asr_bind_fail, AUDIT_ERR_SEND_FAILED (4) from asr_ipc_fail; reset() (src/audit_record.pdx) zeroes it at process start, and it is the one .bss slot audit_rearm() deliberately does NOT clear (design/architecture.md §7.2 — the sticky-failure policy is sticky-forever by design, not a per-audit content field). Pure leaf — no callee-save touched, no push/pop, no branch. Register plan: rax = load/return, r11 = LEA scratch. Effects `!{mem} @{}` — only a .bss read, no syscall, no cap consumption.",
       block: {
-        lea r11, [rip + audit_broker_failure_cause];
+        lea r11, [rip + _audit_broker_failure_cause];
         mov rax, [r11];
         ret;
       }

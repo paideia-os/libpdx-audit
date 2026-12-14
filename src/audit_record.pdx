@@ -187,7 +187,7 @@ module AuditRecord = structure {
   // means "no audit_begin call yet" also reads AUDIT_OK, same as a
   // never-failed one — callers gate on `audit_begin`'s own return
   // value first and consult this slot only after that returns 0.
-  pub let mut audit_last_error         : u64 = uninit @align(8)
+  pub let mut _audit_last_error         : u64 = uninit @align(8)
 
   // ENH-008 (post-1.0.0) failure-cause slot for the STICKY flag.
   // audit_broker_failed only records THAT a send failed, not WHICH of
@@ -203,7 +203,7 @@ module AuditRecord = structure {
   // cleared by audit_rearm() — see design/architecture.md §7.2: the
   // sticky flag (and this cause) are sticky-forever for the lifetime
   // of the process by explicit policy; only reset() clears them.
-  pub let mut audit_broker_failure_cause : u64 = uninit @align(8)
+  pub let mut _audit_broker_failure_cause : u64 = uninit @align(8)
 
   // paideia-os #2508 (RETIRE-1) streaming-hash accumulator slots. Feed
   // the tool's output stream into AuditHash::audit_hash_update as it is
@@ -326,8 +326,8 @@ module AuditRecord = structure {
         mov [r11 + 24], rax;
         lea r11, [rip + record_hash_active];       mov [r11], rax;
         lea r11, [rip + record_parent_audit_id];   mov [r11], rax;
-        lea r11, [rip + audit_last_error];         mov [r11], rax;
-        lea r11, [rip + audit_broker_failure_cause]; mov [r11], rax;
+        lea r11, [rip + _audit_last_error];         mov [r11], rax;
+        lea r11, [rip + _audit_broker_failure_cause]; mov [r11], rax;
 
         mov rax, 1;                                      // audit_id_next = 1
         lea r11, [rip + audit_id_next];            mov [r11], rax;

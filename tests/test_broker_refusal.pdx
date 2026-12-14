@@ -267,7 +267,7 @@ module TestBrokerRefusal = structure {
         //      it verbatim — the diagnostic path a supervisor uses to
         //      tell a send failure apart from a bind failure.
         mov rax, 4;                              // AUDIT_ERR_SEND_FAILED
-        lea r11, [rip + audit_broker_failure_cause];
+        lea r11, [rip + _audit_broker_failure_cause];
         mov [r11], rax;
 
         call audit_broker_failure_cause;
@@ -292,21 +292,21 @@ module TestBrokerRefusal = structure {
         //      AUDIT_ERR_SEND_FAILED=4 on the send-failure passthrough.
         //      Any of the three checks failing fails this ordinal.
         mov rax, 1;                              // AUDIT_ERR_STATE
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rax;
         call audit_last_error;
         cmp rax, 1;
         jne tbr_fail_11;
 
         mov rax, 3;                              // AUDIT_ERR_BROKER_UNAVAILABLE
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rax;
         call audit_last_error;
         cmp rax, 3;
         jne tbr_fail_11;
 
         mov rax, 4;                              // AUDIT_ERR_SEND_FAILED
-        lea r11, [rip + audit_last_error];
+        lea r11, [rip + _audit_last_error];
         mov [r11], rax;
         call audit_last_error;
         cmp rax, 4;
