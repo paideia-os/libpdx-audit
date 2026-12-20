@@ -6,8 +6,8 @@
 Post-1.0.0 correctness + enhancement rollup (wire `@0.2` pair
 `#11`/`#12`, `ENH-003…008`, `LA.M1` `#20`–`#24`, `LA.M2` `#25`–`#29`)
 already landed at v1.1.0 (2026-09-02).
-**Version:** 1.1.1 (pending tag; predecessors: `v1.1.0` 2026-09-02,
-`v1.0.0` 2026-08-22)
+**Version:** 1.2.0 (tag `v1.2.0`, 2026-12-20; BLAKE3 record hash). Predecessors: `v1.1.1` 2026-09-02, `v1.1.0` 2026-09-02,
+`v1.0.0` 2026-08-22.
 
 ## Milestone progress
 

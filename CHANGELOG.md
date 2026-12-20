@@ -1,6 +1,10 @@
 # libpdx-audit — CHANGELOG
 
-## Unreleased
+## 1.2.0 — 2026-12-20
+
+**Record hash is BLAKE3** (paideia-os#2508 RETIRE-1): FNV-1a-64 replaced; hash vectors added. Minor bump: on-disk records change.
+
+- Data/function name collisions fixed for strict binding; `test_replay_golden` aligns rsp at calls; `build-out/` untracked.
 
 **`audit_append_leaf` primitive (cross-repo unblocker for
 libpdx-elevate LE.M2-002).** Closes `#31`. Additive, source-only —
